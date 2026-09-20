@@ -26,20 +26,22 @@ class CallRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    return HTMLResponse(content="""
+    server_domain = os.getenv("SERVER_DOMAIN", "dagadya-production.up.railway.app")
+    return HTMLResponse(content=f"""
         <Response>
             <Connect>
-                <Stream url="wss://dagadya-production.up.railway.app/ws"/>
+                <Stream url="wss://{server_domain}/ws"/>
             </Connect>
         </Response>
     """, media_type="application/xml")
 
 @app.post("/")
 async def root_post():
-    return HTMLResponse(content="""
+    server_domain = os.getenv("SERVER_DOMAIN", "dagadya-production.up.railway.app")
+    return HTMLResponse(content=f"""
         <Response>
             <Connect>
-                <Stream url="wss://dagadya-production.up.railway.app/ws"/>
+                <Stream url="wss://{server_domain}/ws"/>
             </Connect>
         </Response>
     """, media_type="application/xml")
@@ -92,10 +94,11 @@ async def make_call(request : CallRequest):
         os.getenv("TWILIO_AUTH_TOKEN")
     )
 
+    server_domain = os.getenv("SERVER_DOMAIN", "dagadya-production.up.railway.app")
     call= client.calls.create(
         to = request.phone_number,
         from_= os.getenv("TWILIO_PHONE_NUMBER"),
-        url="https://dagadya-production.up.railway.app/"
+        url=f"https://{server_domain}/"
     )
 
     return {"status" : "calling", "sid" : call.sid}
