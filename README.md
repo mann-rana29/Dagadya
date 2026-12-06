@@ -56,7 +56,7 @@ During the call, a live transcript UI (plain HTML + Tailwind CSS) displays the c
 - **LLM reasoning:** Gemini 2.0 Flash
 - **Text-to-Speech (Hindi):** Sarvam AI Bulbul
 - **WebSocket backend:** FastAPI
-- **Deployment:** Railway
+- **Deployment:** Render
 - **Weather data:** Open-Meteo API
 - **Mandi price data:** Agmarknet API
 
