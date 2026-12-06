@@ -384,10 +384,10 @@
                 });
 
                 const data = await res.json();
-                if (data.status === "calling") {
+                if (res.ok && data.status === "calling") {
                     setCallVisualState(true, "Calling your number now");
                 } else {
-                    setCallVisualState(false, "Could not place call right now. Try again.");
+                    setCallVisualState(false, data.detail || "Could not place call right now. Try again.");
                 }
             } catch (_) {
                 setCallVisualState(false, "Network issue while placing call. Please retry.");

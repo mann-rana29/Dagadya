@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import json
 from pathlib import Path
 from bot import run_bot
+from twilio.base.exceptions import TwilioRestException
 from twilio.rest import Client
 from pydantic import BaseModel
 import os
@@ -131,9 +132,9 @@ async def websocket(websocket: WebSocket):
 
 @app.post("/call")
 async def make_call(request: CallRequest, http_request: Request):
-    account_sid = os.getenv("TWILIO_ACCOUNT_SID")
-    auth_token = os.getenv("TWILIO_AUTH_TOKEN")
-    from_number = os.getenv("TWILIO_PHONE_NUMBER")
+    account_sid = (os.getenv("TWILIO_ACCOUNT_SID") or "").strip()
+    auth_token = (os.getenv("TWILIO_AUTH_TOKEN") or "").strip()
+    from_number = (os.getenv("TWILIO_PHONE_NUMBER") or "").strip()
     if not all([account_sid, auth_token, from_number]):
         raise HTTPException(
             status_code=500,
@@ -144,10 +145,14 @@ async def make_call(request: CallRequest, http_request: Request):
 
     server_domain = get_server_domain(http_request)
     http_scheme = "https" if is_https(http_request) else "http"
-    call = client.calls.create(
-        to=request.phone_number,
-        from_=from_number,
-        url=f"{http_scheme}://{server_domain}/",
-    )
+    try:
+        call = client.calls.create(
+            to=request.phone_number.strip(),
+            from_=from_number,
+            url=f"{http_scheme}://{server_domain}/",
+        )
+    except TwilioRestException as exc:
+        status_code = exc.status if isinstance(exc.status, int) and 400 <= exc.status < 500 else 502
+        raise HTTPException(status_code=status_code, detail=exc.msg or str(exc))
 
     return {"status": "calling", "sid": call.sid}
