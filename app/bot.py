@@ -106,7 +106,7 @@ async def run_bot(streamSid : str , callSid : str , websocket):
 
     llm = GroqLLMService(
         api_key=os.getenv("GROQ_API_KEY"),
-        model="llama-3.1-8b-instant"
+        model=os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
     )
 
 

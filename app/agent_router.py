@@ -14,6 +14,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+GROQ_MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
 
 
 def handle_general_query(query: str, language: str = "english") -> dict:
@@ -37,7 +38,7 @@ Be concise (1-2 sentences max) and practical.
 
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[
                 {"role": "system", "content": "You are a helpful agricultural advisor. Be concise and practical."},
                 {"role": "user", "content": prompt}
@@ -126,7 +127,7 @@ Keep it simple (1-2 sentences max).
 
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[
                 {"role": "system", "content": "You are an agricultural insurance advisor. Be concise and helpful."},
                 {"role": "user", "content": prompt}

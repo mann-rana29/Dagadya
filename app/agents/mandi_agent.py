@@ -86,7 +86,7 @@ Instructions:
 - {lang_instruction}
 """
     
-    MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+    MODELS = [os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"), "openai/gpt-oss-120b"]
     advice = None
     
     for model in MODELS:

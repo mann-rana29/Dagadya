@@ -9,7 +9,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-MODEL = os.getenv("MODEL_NAME", "llama-3.3-70b-versatile")
+MODEL = os.getenv("MODEL_NAME", os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"))
 
 def rule_based_classifier(text):
     original_text = text
